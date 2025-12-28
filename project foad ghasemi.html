@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimpleFlow - Your Gateway to Effortless Management</title>
+    <style>
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #2563eb;
+            --primary-blue-dark: #1d4ed8;
+            --primary-blue-light: #dbeafe;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --border-color: #e5e7eb;
+            --success-green: #10b981;
+            --warning-yellow: #f59e0b;
+            --error-red: #ef4444;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --transition: all 0.2s ease;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1200px;
+            width: 100%;
+            gap: 40px;
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Left Side - Welcome Content */
+        .welcome-side {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+            color: white;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .welcome-content h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .welcome-content h2 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            font-weight: 500;
+            opacity: 0.95;
+        }
+
+        .features {
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        /* Right Side - Form */
+        .form-side {
+            padding: 60px 40px;
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .auth-toggle {
+            display: flex;
+            gap: 20px;
+        }
+.auth-btn {
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .auth-btn.active {
+            color: var(--primary-blue);
+        }
+
+        .auth-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-blue);
+            border-radius: 2px;
+        }
+
+        .form-container {
+            max-width: 400px;
+        }
+
+        .form-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .form-subtitle {
+            color: var(--text-light);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            transition: var(--transition);
+            background: var(--bg-white);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px var(--primary-blue-light);
+        }
+
+        .form-input.error {
+            border-color: var(--error-red);
+        }
+
+        .form-input.success {
+            border-color: var(--success-green);
+        }
+
+        .password-strength {
+            margin-top: 8px;
+        }
+
+        .strength-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .strength-bar {
+            height: 6px;
+            background: var(--border-color);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .strength-fill.weak {
+            background: var(--error-red);
+            width: 33%;
+        }
+
+        .strength-fill.medium {
+            background: var(--warning-yellow);
+            width: 66%;
+        }
+
+        .strength-fill.strong {
+            background: var(--success-green);
+            width: 100%;
+        }
+
+        .requirements {
+            margin-top: 20px;
+            padding: 20px;
+            background: var(--bg-light);
+            border-radius: var(--radius-md);
+        }
+
+        .requirements h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .requirement-list {
+            list-style: none;
+        }
+
+        .requirement-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .requirement-item i {
+            font-size: 12px;
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .requirement-item.valid {
+            color: var(--success-green);
+        }
+
+        .requirement-item.valid i {
+            background: var(--success-green);
+            color: white;
+        }
+
+        .requirement-item.invalid {
+            color: var(--error-red);
+        }
+
+        .requirement-item.invalid i {
+            background: var(--error-red);
+            color: white;
+        }
+.submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .validation-message {
+            font-size: 14px;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .validation-message.error {
+            color: var(--error-red);
+        }
+
+        .validation-message.success {
+            color: var(--success-green);
+        }
+
+        .demo-username {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-side {
+                padding: 40px 30px;
+            }
+            
+            .form-side {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                border-radius: var(--radius-md);
+            }
+            
+            .welcome-side {
+                padding: 30px 20px;
+            }
+            
+            .form-side {
+                padding: 30px 20px;
+            }
+            
+            .welcome-content h1 {
+                font-size: 28px;
+            }
+            
+            .form-title {
+                font-size: 24px;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease forwards;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Left Side - Welcome Content -->
+        <div class="welcome-side">
+            <div class="logo">
+                <div class="logo-icon">SF</div>
+                <div class="logo-text">SimpleFlow</div>
+            </div>
+            
+            <div class="welcome-content">
+                <h1>Welcome to SimpleFlow</h1>
+                <h2>Your Gateway to Effortless Management</h2>
+                
+                <div class="features">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-check"></i></div>
+                        <span>Seamless Collaboration - Effortlessly work together with your team in real-time</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                        <span>Intuitive Interface - Designed for maximum productivity</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                        <span>Enterprise-grade Security - Your data is always protected</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<!-- Right Side - Form -->
+        <div class="form-side">
+            <div class="form-header">
+                <div class="auth-toggle">
+                    <button class="auth-btn" id="signInBtn">Sign In</button>
+                    <button class="auth-btn active" id="signUpBtn">Sign Up</button>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <h2 class="form-title">Create Account</h2>
+                <p class="form-subtitle">Join thousands of teams using SimpleFlow</p>
+
+                <form id="registrationForm">
+                    <!-- Username Field -->
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" class="form-input" placeholder="PCA-Livensure">
+                        <div class="demo-username">Example: PCA-Livensure</div>
+                        <div class="validation-message" id="username-message"></div>
+                    </div>
+
+                    <!-- Full Name Field -->
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" class="form-input" placeholder="Enter Your Name">
+                        <div class="validation-message" id="fullName-message"></div>
+                    </div>
+
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-input" placeholder="Enter Your Email Address">
+                        <div class="validation-message" id="email-message"></div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-input" placeholder="Enter Password">
+                        
+                        <div class="password-strength">
+                            <div class="strength-label">
+                                <span>Password Strength:</span>
+                                <span id="strength-text">Weak</span>
+                            </div>
+                            <div class="strength-bar">
+                                <div class="strength-fill weak" id="strength-fill"></div>
+                            </div>
+                        </div>
+
+                        <div class="requirements">
+                            <h4>Password Requirements:</h4>
+                            <ul class="requirement-list">
+                                <li class="requirement-item" id="req-no-personal">
+                                    <i class="fas fa-times"></i>
+                                    <span>Cannot contain your name or email address</span>
+                                </li>
+                                <li class="requirement-item" id="req-length">
+                                    <i class="fas fa-times"></i>
+                                    <span>At least 8 characters long</span>
+                                </li>
+                                <li class="requirement-item" id="req-complexity">
+                                    <i class="fas fa-times"></i>
+                                    <span>Contains a number or symbol</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn" disabled>
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+<script>
+        // DOM Elements
+        const form = document.getElementById('registrationForm');
+        const usernameInput = document.getElementById('username');
+        const fullNameInput = document.getElementById('fullName');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const submitBtn = document.getElementById('submitBtn');
+        const signInBtn = document.getElementById('signInBtn');
+        const signUpBtn = document.getElementById('signUpBtn');
+        
+        // Validation elements
+        const strengthText = document.getElementById('strength-text');
+        const strengthFill = document.getElementById('strength-fill');
+        const reqNoPersonal = document.getElementById('req-no-personal');
+        const reqLength = document.getElementById('req-length');
+        const reqComplexity = document.getElementById('req-complexity');
+
+        // Validation state
+        const validationState = {
+            username: false,
+            fullName: false,
+            email: false,
+            password: false
+        };
+
+        // Password strength levels
+        const strengthLevels = {
+            weak: { text: 'Weak', class: 'weak', color: '#ef4444' },
+            medium: { text: 'Medium', class: 'medium', color: '#f59e0b' },
+            strong: { text: 'Strong', class: 'strong', color: '#10b981' }
+        };
+
+        // Toggle between Sign In and Sign Up
+        signInBtn.addEventListener('click', () => {
+            signInBtn.classList.add('active');
+            signUpBtn.classList.remove('active');
+            // Here you would switch to sign in form
+            alert('Sign In form would appear here');
+        });
+
+        signUpBtn.addEventListener('click', () => {
+            signUpBtn.classList.add('active');
+            signInBtn.classList.remove('active');
+        });
+
+        // Username validation
+        usernameInput.addEventListener('input', () => {
+            const username = usernameInput.value.trim();
+            const message = document.getElementById('username-message');
+            
+            if (username.length === 0) {
+                validationState.username = false;
+                message.textContent = '';
+                usernameInput.classList.remove('success', 'error');
+                updateSubmitButton();
+                return;
+            }
+            
+            // Validation rules
+            if (username.length < 3) {
+                validationState.username = false;
+                message.textContent = 'Username must be at least 3 characters';
+                message.className = 'validation-message error';
+                usernameInput.classList.add('error');
+                usernameInput.classList.remove('success');
+            } else if (username.length > 15) {
+                validationState.username = false;
+                message.textContent = 'Username must be less than 15 characters';
+                message.className = 'validation-message error';
+                usernameInput.classList.add('error');
+                usernameInput.classList.remove('success');
+            } else if (!/^[a-zA-Z0-9-_]+$/.test(username)) {
+                validationState.username = false;
+                message.textContent = 'Username can only contain letters, numbers, hyphens, and underscores';
+                message.className = 'validation-message error';
+                usernameInput.classList.add('error');
+                usernameInput.classList.remove('success');
+            } else {
+                validationState.username = true;
+                message.textContent = '✓ Username is available';
+                message.className = 'validation-message success';
+                usernameInput.classList.add('success');
+                usernameInput.classList.remove('error');
+            }
+            
+            updateSubmitButton();
+        });
+// Full Name validation
+        fullNameInput.addEventListener('input', () => {
+            const fullName = fullNameInput.value.trim();
+            const message = document.getElementById('fullName-message');
+            
+            if (fullName.length === 0) {
+                validationState.fullName = false;
+                message.textContent = '';
+                fullNameInput.classList.remove('success', 'error');
+                updateSubmitButton();
+                return;
+            }
+            
+            // Validation rules
+            if (fullName.length < 2) {
+                validationState.fullName = false;
+                message.textContent = 'Please enter your full name';
+                message.className = 'validation-message error';
+                fullNameInput.classList.add('error');
+                fullNameInput.classList.remove('success');
+            } else if (!/^[a-zA-Z\s]+$/.test(fullName)) {
+                validationState.fullName = false;
+                message.textContent = 'Name can only contain letters and spaces';
+                message.className = 'validation-message error';
+                fullNameInput.classList.add('error');
+                fullNameInput.classList.remove('success');
+            } else {
+                validationState.fullName = true;
+                message.textContent = '✓ Valid name';
+                message.className = 'validation-message success';
+                fullNameInput.classList.add('success');
+                fullNameInput.classList.remove('error');
+            }
+            
+            updateSubmitButton();
+        });
+
+        // Email validation
+        emailInput.addEventListener('input', () => {
+            const email = emailInput.value.trim();
+            const message = document.getElementById('email-message');
+            
+            if (email.length === 0) {
+                validationState.email = false;
+                message.textContent = '';
+                emailInput.classList.remove('success', 'error');
+                updateSubmitButton();
+                return;
+            }
+            
+            // Email regex pattern
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailRegex.test(email)) {
+                validationState.email = false;
+                message.textContent = 'Please enter a valid email address';
+                message.className = 'validation-message error';
+                emailInput.classList.add('error');
+                emailInput.classList.remove('success');
+            } else {
+                validationState.email = true;
+                message.textContent = '✓ Valid email address';
+                message.className = 'validation-message success';
+                emailInput.classList.add('success');
+                emailInput.classList.remove('error');
+            }
+            
+            updateSubmitButton();
+        });
+
+        // Password validation and strength calculation
+        passwordInput.addEventListener('input', () => {
+            const password = passwordInput.value;
+            const fullName = fullNameInput.value.toLowerCase();
+            const email = emailInput.value.toLowerCase();
+            
+            // Check requirements
+            const hasNoPersonal = checkNoPersonalInfo(password, fullName, email);
+            const hasMinLength = password.length >= 8;
+            const hasComplexity = /[0-9]/.test(password) || /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+            
+            // Update requirement indicators
+            updateRequirement(reqNoPersonal, hasNoPersonal, 'Cannot contain your name or email address');
+            updateRequirement(reqLength, hasMinLength, 'At least 8 characters long');
+            updateRequirement(reqComplexity, hasComplexity, 'Contains a number or symbol');
+// Calculate password strength
+            let score = 0;
+            if (hasMinLength) score++;
+            if (hasComplexity) score++;
+            if (hasNoPersonal) score++;
+            if (password.length >= 12) score++;
+            
+            // Update strength indicator
+            let strength;
+            if (score <= 1) {
+                strength = strengthLevels.weak;
+            } else if (score <= 3) {
+                strength = strengthLevels.medium;
+            } else {
+                strength = strengthLevels.strong;
+            }
+            
+            strengthText.textContent = strength.text;
+            strengthFill.className = 'strength-fill ' + strength.class;
+            
+            // Update validation state
+            validationState.password = hasNoPersonal && hasMinLength && hasComplexity;
+            updateSubmitButton();
+        });
+
+        // Helper function to check for personal info in password
+        function checkNoPersonalInfo(password, fullName, email) {
+            const passwordLower = password.toLowerCase();
+            
+            // Check for name parts
+            const nameParts = fullName.split(' ').filter(part => part.length > 2);
+            const containsName = nameParts.some(part => passwordLower.includes(part.toLowerCase()));
+            
+            // Check for email parts
+            const emailLocal = email.split('@')[0];
+            const containsEmail = emailLocal.length > 3 && passwordLower.includes(emailLocal.toLowerCase());
+            
+            return !containsName && !containsEmail;
+        }
+
+        // Helper function to update requirement indicators
+        function updateRequirement(element, isValid, text) {
+            if (isValid) {
+                element.className = 'requirement-item valid';
+                element.innerHTML = `<i class="fas fa-check"></i><span>${text}</span>`;
+            } else {
+                element.className = 'requirement-item invalid';
+                element.innerHTML = `<i class="fas fa-times"></i><span>${text}</span>`;
+            }
+        }
+
+        // Update submit button state
+        function updateSubmitButton() {
+            const allValid = Object.values(validationState).every(state => state === true);
+            submitBtn.disabled = !allValid;
+        }
+
+        // Form submission
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (!submitBtn.disabled) {
+                // Create user object
+                const user = {
+                    username: usernameInput.value.trim(),
+                    fullName: fullNameInput.value.trim(),
+                    email: emailInput.value.trim(),
+                    password: '••••••••' // Masked for security
+                };
+                
+                // Show success message
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Account Created!';
+                submitBtn.style.background = '#10b981';
+                
+                // Log to console
+                console.log('🎉 Account created successfully!');
+                console.log('📋 User details:');
+                console.table(user);
+                
+                // Reset form after 2 seconds
+                setTimeout(() => {
+                    form.reset();
+                    submitBtn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+                    submitBtn.style.background = '';
+                    submitBtn.disabled = true;
+                    
+                    // Reset validation states
+                    Object.keys(validationState).forEach(key => {
+                        validationState[key] = false;
+                    });
+                    
+                    // Reset UI
+document.querySelectorAll('.validation-message').forEach(el => {
+                        el.textContent = '';
+                    });
+                    
+                    document.querySelectorAll('.form-input').forEach(input => {
+                        input.classList.remove('success', 'error');
+                    });
+                    
+                    // Reset password requirements
+                    strengthText.textContent = 'Weak';
+                    strengthFill.className = 'strength-fill weak';
+                    
+                    [reqNoPersonal, reqLength, reqComplexity].forEach(el => {
+                        el.className = 'requirement-item invalid';
+                        el.innerHTML = el.innerHTML.replace('fa-check', 'fa-times');
+                    });
+                }, 2000);
+            }
+        });
+
+        // Demo data auto-fill for testing
+        setTimeout(() => {
+            usernameInput.value = "Livensure";
+            usernameInput.dispatchEvent(new Event('input'));
+            
+            fullNameInput.value = "Foad ghasemi";
+            fullNameInput.dispatchEvent(new Event('input'));
+            
+            emailInput.value = "foadfd.g@gmail.com";
+            emailInput.dispatchEvent(new Event('input'));
+            
+            passwordInput.value = "SecurePass123!";
+            passwordInput.dispatchEvent(new Event('input'));
+        }, 500);
+    </script>
+</body>
+</html>
